@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SpendWise · Smart Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="logo-mark">↗</div>
+          <div>
+            <h1>SpendWise</h1>
+            <p>Smart Tracker</p>
+          </div>
+        </div>
+
+        <p class="menu-label">MENU</p>
+        <nav class="nav-list">
+          <button class="nav-btn active" data-page="dashboard" type="button">
+            <span>⊞</span> Dashboard
+          </button>
+          <button class="nav-btn" data-page="transactions" type="button">
+            <span>⇄</span> Transactions
+          </button>
+          <button class="nav-btn" data-page="budget" type="button">
+            <span>▤</span> Budget
+          </button>
+          <button class="nav-btn" data-page="analytics" type="button">
+            <span>◔</span> Analytics
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="avatar">HN</div>
+          <div class="user-meta">
+            <strong>Huriya Noor</strong>
+            <span>huriyan73@gmail.com</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Area -->
+      <div class="main-wrapper">
+        <header class="topbar">
+          <h2 id="page-title">Dashboard</h2>
+          <div class="topbar-right">
+            <div class="top-search">
+              <span>🔍</span>
+              <input type="text" id="global-search" placeholder="Search..." />
+            </div>
+            <button id="notif-btn" class="icon-btn" type="button" title="Budget alerts">
+              🔔<span id="alert-dot" class="alert-dot"></span>
+            </button>
+          </div>
+        </header>
+
+        <main class="content">
+          <!-- DASHBOARD PAGE -->
+          <section id="page-dashboard" class="page active">
+            <div class="page-head">
+              <div>
+                <h3 id="month-heading">December 2026</h3>
+                <p>Here's your financial overview</p>
+              </div>
+              <button id="open-add-modal" class="btn-purple" type="button">+ Add Transaction</button>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-top">
+                  <span>Total Balance</span>
+                  <span class="kpi-badge purple">👛</span>
+                </div>
+                <strong id="kpi-balance">PKR 0</strong>
+                <small id="kpi-balance-sub" class="muted">Net available funds</small>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-top">
+                  <span>Total Income</span>
+                  <span class="kpi-badge green">↗</span>
+                </div>
+                <strong id="kpi-income">PKR 0</strong>
+                <small id="kpi-income-sub" class="pos">↗ Active cash inflows</small>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-top">
+                  <span>Total Expenses</span>
+                  <span class="kpi-badge orange">↘</span>
+                </div>
+                <strong id="kpi-expense">PKR 0</strong>
+                <small id="kpi-expense-sub" class="neg">↘ Tracked monthly spend</small>
+              </div>
+            </div>
+
+            <div class="card chart-card">
+              <div class="card-head">
+                <div>
+                  <h3>Spending Trend</h3>
+                  <p>Recent transaction flow</p>
+                </div>
+                <button id="view-all-tx-btn" class="btn-outline" type="button">View all</button>
+              </div>
+              <canvas id="trend-canvas" width="900" height="240"></canvas>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Recent Transactions</h3>
+                <span id="recent-count" class="muted">0 items</span>
+              </div>
+              <div id="recent-list" class="tx-table"></div>
+            </div>
+          </section>
+
+          <!-- TRANSACTIONS PAGE -->
+          <section id="page-transactions" class="page">
+            <div class="page-head">
+              <div>
+                <h3>Transactions</h3>
+                <p>Filter, search, or delete your entries</p>
+              </div>
+              <button id="open-add-modal-2" class="btn-purple" type="button">+ Add Transaction</button>
+            </div>
+
+            <div class="card">
+              <div class="filters-row">
+                <select id="filter-type">
+                  <option value="all">All Types</option>
+                  <option value="income">Income</option>
+                  <option value="expense">Expense</option>
+                </select>
+                <select id="filter-category">
+                  <option value="all">All Categories</option>
+                  <option value="Housing">Housing</option>
+                  <option value="Food">Food</option>
+                  <option value="Transport">Transport</option>
+                  <option value="Shopping">Shopping</option>
+                  <option value="Utilities">Utilities</option>
+                  <option value="Income">Income</option>
+                </select>
+                <button id="reset-data-btn" class="btn-outline danger-text" type="button">Reset Sample Data</button>
+              </div>
+              <div id="all-tx-list" class="tx-table"></div>
+            </div>
+          </section>
+
+          <!-- BUDGET PAGE -->
+          <section id="page-budget" class="page">
+            <div class="page-head">
+              <div>
+                <h3>Monthly Budgets</h3>
+                <p>Set category limits and monitor usage</p>
+              </div>
+            </div>
+            <div id="budget-list" class="budget-grid"></div>
+          </section>
+
+          <!-- ANALYTICS PAGE -->
+          <section id="page-analytics" class="page">
+            <div class="page-head">
+              <div>
+                <h3>Analytics</h3>
+                <p>Category breakdown & savings summary</p>
+              </div>
+            </div>
+            <div class="analytics-grid">
+              <div class="card">
+                <h3>Expenses by Category</h3>
+                <div id="analytics-bars" class="bars-wrap"></div>
+              </div>
+              <div class="card">
+                <h3>Financial Health</h3>
+                <div id="health-stats" class="health-list"></div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- ADD TRANSACTION MODAL -->
+    <div id="tx-modal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3>Add Transaction</h3>
+          <button id="close-modal-btn" class="icon-btn" type="button">✕</button>
+        </div>
+        <form id="tx-form">
+          <div class="form-row">
+            <label>Type</label>
+            <select id="tx-type">
+              <option value="expense">Expense</option>
+              <option value="income">Income</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Title</label>
+            <input type="text" id="tx-title" placeholder="e.g. House Rent, Grocery..." required />
+          </div>
+          <div class="form-row">
+            <label>Amount (PKR)</label>
+            <input type="number" id="tx-amount" step="1" min="1" placeholder="5000" required />
+          </div>
+          <div class="form-row">
+            <label>Category</label>
+            <select id="tx-category">
+              <option value="Housing">Housing</option>
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Utilities">Utilities</option>
+              <option value="Income">Income</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Date</label>
+            <input type="date" id="tx-date" required />
+          </div>
+          <div class="modal-actions">
+            <button type="button" id="cancel-modal-btn" class="btn-outline">Cancel</button>
+            <button type="submit" class="btn-purple">Save Entry</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
